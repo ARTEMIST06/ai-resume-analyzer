@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Resume Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>AI Resume Analyzer</h1>
+      <p>Paste your resume and a job description. Get a match score, the
+         skills you are missing, and concrete suggestions.</p>
+    </header>
+
+    <section class="panels">
+      <label>
+        <span>Your resume (plain text)</span>
+        <textarea id="resume" rows="14" placeholder="Paste your resume text here..."></textarea>
+      </label>
+      <label>
+        <span>Job description</span>
+        <textarea id="job" rows="14" placeholder="Paste the job description here..."></textarea>
+      </label>
+    </section>
+
+    <div class="actions">
+      <button id="analyze-btn" type="button">Analyze match</button>
+      <button id="sample-btn" type="button" class="secondary">Load sample</button>
+      <span id="error" role="alert"></span>
+    </div>
+
+    <section id="results" hidden>
+      <div class="score-card">
+        <div class="score" id="score">–</div>
+        <div>
+          <h2>Match score</h2>
+          <div class="bar"><div id="score-bar"></div></div>
+          <p id="score-label"></p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article>
+          <h3>Matched skills</h3>
+          <ul id="matched-skills" class="chips ok"></ul>
+        </article>
+        <article>
+          <h3>Missing skills</h3>
+          <ul id="missing-skills" class="chips missing"></ul>
+        </article>
+        <article>
+          <h3>Keywords in the job post</h3>
+          <p class="hint">Present in your resume:</p>
+          <ul id="matched-keywords" class="chips ok"></ul>
+          <p class="hint">Not found:</p>
+          <ul id="missing-keywords" class="chips missing"></ul>
+        </article>
+        <article>
+          <h3>Suggestions</h3>
+          <ul id="suggestions"></ul>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p>Keyword/skill matching only — it cannot judge experience quality.
+         Nothing you paste leaves this server.</p>
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --ok: #22c55e;
+  --missing: #f87171;
+  --border: #334155;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+header p, footer p, .hint { color: var(--muted); }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 720px) { .panels { grid-template-columns: 1fr; } }
+label span { display: block; font-weight: 600; margin-bottom: .4rem; }
+textarea {
+  width: 100%; padding: .75rem; border-radius: .5rem;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  font: inherit; resize: vertical;
+}
+.actions { display: flex; gap: .75rem; align-items: center; margin: 1rem 0; flex-wrap: wrap; }
+button {
+  background: var(--accent); color: #082f49; border: 0; border-radius: .5rem;
+  padding: .65rem 1.25rem; font-weight: 700; cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+button:disabled { opacity: .55; cursor: wait; }
+#error { color: var(--missing); }
+.score-card {
+  display: flex; gap: 1.5rem; align-items: center;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: .75rem; padding: 1.25rem; margin-bottom: 1rem;
+}
+.score { font-size: 3.5rem; font-weight: 800; color: var(--accent); min-width: 7rem; text-align: center; }
+.score-card > div:last-child { flex: 1; }
+.bar { height: .6rem; background: var(--border); border-radius: 999px; overflow: hidden; }
+#score-bar { height: 100%; width: 0; background: var(--accent); transition: width .5s ease; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+article {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: .75rem; padding: 1rem 1.25rem;
+}
+.chips { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips li { padding: .15rem .6rem; border-radius: 999px; font-size: .85rem; border: 1px solid; }
+.chips.ok li { color: var(--ok); border-color: var(--ok); }
+.chips.missing li { color: var(--missing); border-color: var(--missing); }
+.chips li.empty { color: var(--muted); border-color: var(--border); }
